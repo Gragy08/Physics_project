@@ -1,0 +1,69 @@
+% Bảng màu học thuật chuẩn Bách Khoa (HCMUT)
+\definecolor{NavyBlue}{RGB}{10, 47, 100}
+\definecolor{HCMUTBlue}{RGB}{0, 130, 200}
+\definecolor{SlateGray}{RGB}{82, 92, 102}
+\definecolor{CodeBg}{RGB}{248, 249, 250}
+\definecolor{CodeFrame}{RGB}{210, 215, 220}
+\definecolor{CodeKeyword}{RGB}{22, 58, 95}
+\definecolor{CodeString}{RGB}{155, 45, 45}
+\definecolor{CodeComment}{RGB}{100, 115, 125}
+
+% Giãn dòng và thụt đầu dòng
+\onehalfspacing
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{4pt}
+
+% Chống tiêu đề mồ côi và dòng lẻ cuối trang
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Thiết lập Header và Footer đồng bộ
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{SlateGray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{SlateGray}Bài tập lớn Vật lý 1 -- Bài 4}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Định dạng chú thích Hình và Bảng
+\captionsetup{
+  font=small,
+  labelfont={bf, color=NavyBlue},
+  labelsep=period,
+  justification=centering
+}
+
+% Đổi nhãn Listing sang tiếng Việt
+\renewcommand{\lstlistingname}{Đoạn mã}
+
+% Thiết lập hiển thị mã nguồn Python
+\lstset{
+  language=Python,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{CodeFrame},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{CodeKeyword},
+  stringstyle=\color{CodeString},
+  commentstyle=\itshape\color{CodeComment},
+  numbers=left,
+  numberstyle=\tiny\color{SlateGray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  keepspaces=true,
+  showstringspaces=false,
+  extendedchars=false,
+  tabsize=4,
+  xleftmargin=12pt,
+  xrightmargin=4pt,
+  aboveskip=10pt,
+  belowskip=10pt
+}

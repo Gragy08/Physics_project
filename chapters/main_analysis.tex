@@ -1,0 +1,91 @@
+\chapter{Giải tích phương trình chuyển động}
+
+\section{Xác định gia tốc, vận tốc và tọa độ trong giai đoạn đốt nhiên liệu}
+Xét giai đoạn động cơ hoạt động ($0 \le t \le \tburn$) với tốc độ đốt nhiên liệu không đổi $R = -\deriv{m}{t} > 0$, vận tốc phụt khí $\vrel = \mathrm{const}$ và điều kiện ban đầu $v(0) = v_0$, $y(0) = y_0$. Các kết quả dưới đây áp dụng khi điều kiện rời bệ \eqref{eq:liftoff_cond} được thỏa mãn, tức tên lửa bắt đầu chuyển động ngay tại $t = 0$. Thay \eqref{eq:mass_law} vào phương trình \eqref{eq:rocket_eom} và chia hai vế cho $m(t) > 0$, ta thu được biểu thức gia tốc tức thời:
+\begin{equation}
+  a(t) = \deriv{v}{t} = \frac{R\vrel}{m_0 - Rt} - g.
+  \label{eq:acc_t}
+\end{equation}
+Biểu thức \eqref{eq:acc_t} cho thấy dù lực đẩy $R\vrel$ giữ nguyên, gia tốc tên lửa vẫn tăng đơn điệu và tăng nhanh hơn về cuối giai đoạn cháy vì mẫu số $m_0 - Rt$ nhỏ dần. Thật vậy, $\deriv{a}{t} = \dfrac{R^2\vrel}{(m_0 - Rt)^2} > 0$.
+
+\subsection{Phương trình vận tốc $v(t)$}
+Vế phải của phương trình \eqref{eq:acc_t} chỉ phụ thuộc vào thời gian nên có thể tích phân trực tiếp. Lấy tích phân hai vế theo thời gian từ $0$ đến $t$:
+\begin{equation}
+  \int_{v_0}^{v(t)} \dd v = \int_{0}^{t} \left(\frac{R\vrel}{m_0 - R\tau} - g\right)\dd\tau.
+\end{equation}
+Đặt biến phụ $u = m_0 - R\tau \implies \dd u = -R\,\dd\tau$. Khi $\tau = 0$ thì $u = m_0$; khi $\tau = t$ thì $u = m_0 - Rt > 0$. Ta có:
+\begin{equation}
+  v(t) - v_0 = -\vrel \int_{m_0}^{m_0 - Rt} \frac{\dd u}{u} - gt = \vrel \ln\left(\frac{m_0}{m_0 - Rt}\right) - gt.
+\end{equation}
+Suy ra phương trình vận tốc của tên lửa (phương trình Tsiolkovsky có kể đến trọng trường) \cite{halliday2014, serway2019}:
+\begin{equation}
+  v(t) = v_0 + \vrel \ln\left(\frac{m_0}{m_0 - Rt}\right) - gt.
+  \label{eq:vel_t}
+\end{equation}
+Số hạng thứ nhất $\vrel \ln\left(\frac{m_0}{m_0 - Rt}\right)$ biểu diễn độ tăng vận tốc do lực đẩy, bằng độ tăng vận tốc của tên lửa trong không gian không trọng lực. Số hạng $-gt$ là phần vận tốc bị mất do trọng lực tác dụng trong suốt thời gian đốt, thường được gọi là \textbf{tổn thất vận tốc do trọng trường} (\emph{gravity loss}). Do đó, thời gian đốt càng dài thì phần vận tốc bị mất càng lớn.
+
+\subsection{Phương trình chuyển động $y(t)$}
+Vì $v(t) = \deriv{y}{t}$, tích phân hai vế của \eqref{eq:vel_t} từ $0$ đến $t$ với điều kiện đầu $y(0) = y_0$:
+\begin{equation}
+  y(t) - y_0 = \int_{0}^{t} v_0\,\dd\tau + \vrel \int_{0}^{t} \ln\left(\frac{m_0}{m_0 - R\tau}\right)\dd\tau - \int_{0}^{t} g\tau\,\dd\tau.
+  \label{eq:y_int_setup}
+\end{equation}
+Xét tích phân logarit $I(t) = \int_{0}^{t} \ln\left(\frac{m_0}{m_0 - R\tau}\right)\dd\tau = -\int_{0}^{t} \ln\left(1 - \frac{R\tau}{m_0}\right)\dd\tau$. Đổi biến $s = 1 - \frac{R\tau}{m_0} \implies \dd\tau = -\frac{m_0}{R}\dd s$ và sử dụng nguyên hàm cơ bản $\int \ln s\,\dd s = s\ln s - s$:
+\begin{align}
+  I(t) &= \frac{m_0}{R} \int_{1}^{1 - \frac{Rt}{m_0}} \ln s\,\dd s
+        = \frac{m_0}{R}\Big[ s\ln s - s \Big]_{1}^{1 - \frac{Rt}{m_0}} \nonumber \\
+       &= \frac{m_0}{R}\left[ \left(1 - \frac{Rt}{m_0}\right)\ln\left(\frac{m_0 - Rt}{m_0}\right) - \left(1 - \frac{Rt}{m_0}\right) + 1 \right] \nonumber \\
+       &= t + \frac{m_0 - Rt}{R}\ln\left(\frac{m_0 - Rt}{m_0}\right).
+  \label{eq:I_t}
+\end{align}
+Thay \eqref{eq:I_t} vào \eqref{eq:y_int_setup}, ta thu được phương trình chuyển động đầy đủ của tên lửa trong giai đoạn $0 \le t \le \tburn$:
+\begin{equation}
+  y(t) = y_0 + v_0 t + \vrel\left[ t + \frac{m_0 - Rt}{R}\ln\left(\frac{m_0 - Rt}{m_0}\right) \right] - \frac{1}{2}gt^2.
+  \label{eq:pos_t}
+\end{equation}
+Trong trường hợp tên lửa rời bệ phóng từ trạng thái nghỉ ($v_0 = 0$), số hạng $v_0 t$ triệt tiêu.
+
+Để kiểm tra kết quả, xét thời gian ngắn $t \ll m_0/R$. Khai triển $\ln(1 - x) \approx -x - \frac{x^2}{2}$ với $x = \frac{Rt}{m_0}$ cho $I(t) \approx \frac{Rt^2}{2m_0}$, trùng với tích phân trực tiếp $\int_0^t \frac{R\tau}{m_0}\,\dd\tau$. Khi đó:
+\begin{equation}
+  y(t) \approx y_0 + v_0 t + \frac{1}{2}\left(\frac{R\vrel}{m_0} - g\right)t^2,
+  \label{eq:small_t}
+\end{equation}
+đây chính là chuyển động có gia tốc không đổi bằng $a(0)$ từ \eqref{eq:acc_t}, phù hợp với kỳ vọng vật lý vì ở thời gian ngắn khối lượng chưa thay đổi đáng kể.
+
+\section{Kiểm tra thứ nguyên và miền xác định toán học}
+Để kiểm tra tính nhất quán của các nghiệm \eqref{eq:acc_t}, \eqref{eq:vel_t} và \eqref{eq:pos_t}, ta phân tích thứ nguyên từng số hạng với hệ thứ nguyên cơ bản $[L]$ (chiều dài), $[M]$ (khối lượng) và $[T]$ (thời gian). Thứ nguyên nhất quán là điều kiện cần của một kết quả đúng, nhưng chưa đủ để chứng minh kết quả đó đúng.
+\begin{itemize}
+  \item Gia tốc: $\left[\frac{R\vrel}{m_0 - Rt}\right] = \frac{[M\cdot T^{-1}][L\cdot T^{-1}]}{[M]} = [L\cdot T^{-2}]$, cùng thứ nguyên với $[g]$.
+  \item Vận tốc: $[v_0] = [L\cdot T^{-1}]$; biểu thức trong logarit là tỷ số khối lượng $\left[\frac{m_0}{m_0 - Rt}\right] = \frac{[M]}{[M]} = [1]$ (không thứ nguyên) nên $\ln(\cdot)$ hợp lệ và $\left[\vrel \ln(\cdot)\right] = [L\cdot T^{-1}]$; còn $[gt] = [L\cdot T^{-2}][T] = [L\cdot T^{-1}]$.
+  \item Tọa độ: $[y_0] = [L]$ và $[v_0 t] = [L\cdot T^{-1}][T] = [L]$.
+  \item Số hạng đẩy trong $y(t)$: $\left[\vrel \cdot \frac{m_0 - Rt}{R}\right] = [L\cdot T^{-1}] \cdot \frac{[M]}{[M\cdot T^{-1}]} = [L\cdot T^{-1}][T] = [L]$, và $[\vrel t] = [L]$.
+  \item Số hạng trọng trường: $\left[\frac{1}{2}gt^2\right] = [L\cdot T^{-2}][T^2] = [L]$.
+\end{itemize}
+Tất cả các số hạng trong từng biểu thức đều có cùng thứ nguyên, nên các nghiệm nhất quán về thứ nguyên. Về miền xác định, khi $t \to \frac{m_0}{R}$ thì $m(t) \to 0$, làm xuất hiện điểm kỳ dị trong $a(t)$ và $v(t)$. Trong thực tế kỹ thuật, khối lượng khô $\mdry > 0$ nên $\tburn = \frac{m_0 - \mdry}{R} < \frac{m_0}{R}$, đảm bảo biểu thức $\ln\left(\frac{m_0 - Rt}{m_0}\right)$ luôn xác định và hữu hạn trên toàn bộ giai đoạn động cơ hoạt động.
+
+\section{Giai đoạn bay quán tính sau khi cạn nhiên liệu}
+Tại thời điểm $t = \tburn$ khối lượng tên lửa bằng $m_0 - R\tburn = \mdry$. Thay vào \eqref{eq:vel_t} và \eqref{eq:pos_t}, ta được vận tốc và tọa độ ngay khi động cơ tắt:
+\begin{equation}
+  \begin{aligned}
+    v_{\mathrm{burn}} &= v_0 + \vrel \ln\left(\frac{m_0}{\mdry}\right) - g\tburn, \\
+    y_{\mathrm{burn}} &= y_0 + v_0\tburn + \vrel\left[ \tburn + \frac{\mdry}{R}\ln\left(\frac{\mdry}{m_0}\right) \right] - \frac{1}{2}g\tburn^2.
+  \end{aligned}
+  \label{eq:burnout_state}
+\end{equation}
+Giả thiết lực đẩy giảm về $0$ ngay tức thời tại $t = \tburn$. Tên lửa (lúc này có khối lượng không đổi $\mdry$) chuyển động với gia tốc không đổi $a = -g$ dưới tác dụng duy nhất của trọng lực. Giả sử $v_{\mathrm{burn}} > 0$, tức tên lửa vẫn đang đi lên khi động cơ tắt:
+\begin{align}
+  v(t) &= v_{\mathrm{burn}} - g(t - \tburn), \label{eq:coast_v} \\
+  y(t) &= y_{\mathrm{burn}} + v_{\mathrm{burn}}(t - \tburn) - \frac{1}{2}g(t - \tburn)^2, \qquad t > \tburn.
+  \label{eq:coasting}
+\end{align}
+Các công thức này đúng chừng nào tên lửa chưa chạm đất ($y > 0$, hoặc $y$ lớn hơn độ cao mặt đất đã chọn). Tên lửa đạt độ cao cực đại khi $v(\tapogee) = 0$, tức sau khoảng thời gian bay quán tính
+\begin{equation}
+  \tcoast = \frac{v_{\mathrm{burn}}}{g},
+  \label{eq:tcoast}
+\end{equation}
+và do đó:
+\begin{equation}
+  \tapogee = \tburn + \frac{v_{\mathrm{burn}}}{g}, \qquad \yapogee = y_{\mathrm{burn}} + \frac{v_{\mathrm{burn}}^2}{2g}.
+  \label{eq:apogee}
+\end{equation}
+Kết quả \eqref{eq:apogee} cho phép đánh giá toàn diện hiệu quả phóng của tên lửa chứ không chỉ dừng ở độ cao tại thời điểm tắt động cơ: phần độ cao đạt thêm sau khi tắt động cơ là $\frac{v_{\mathrm{burn}}^2}{2g}$, được tạo ra hoàn toàn từ động năng mà tên lửa có tại thời điểm $t = \tburn$.

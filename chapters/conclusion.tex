@@ -1,0 +1,11 @@
+\chapter{Kết luận}
+
+Qua quá trình nghiên cứu lý thuyết, thiết lập mô hình toán học và mô phỏng bằng Python cho bài toán chuyển động của tên lửa trong trường trọng lực đều, báo cáo đã giải quyết trọn vẹn các yêu cầu của Bài tập lớn số 4 môn Vật lý A1 và rút ra những kết luận cốt lõi sau:
+
+\begin{enumerate}
+  \item \textbf{Về bản chất vật lý:} Phương trình chuyển động $m\deriv{v}{t} = -\vrel\deriv{m}{t} - mg$ được thiết lập chặt chẽ từ định lý biến thiên động lượng áp dụng cho hệ kín gồm tên lửa và phần tử khí phụt ra trong khoảng thời gian $\dd t$. Cách tiếp cận này tránh được sai lầm phổ biến khi áp dụng trực tiếp dạng $\vec{F} = \deriv{(m\vec{v})}{t}$ cho hệ hở có khối lượng biến thiên, đồng thời làm sáng tỏ bản chất phản lực của lực đẩy $\Fthrust = R\vrel$.
+  \item \textbf{Về nghiệm giải tích và kiểm chứng số:} Phương trình chuyển động $y(t)$ thu được ở dạng đóng tường minh \eqref{eq:pos_t}, nhất quán hoàn toàn về thứ nguyên và miền xác định trên đoạn $0 \le t \le \tburn$. Chương trình Python sử dụng \texttt{SymPy} cho phép nhập trực tiếp các thông số đầu vào, kiểm tra điều kiện rời bệ phóng $R\vrel > m_0 g$, xuất biểu thức ký hiệu và vẽ đồ thị trực quan. Đối chiếu với phương pháp tích phân số RK45 cho sai số tuyệt đối cực đại chỉ ở mức $\SI{6.0 \times 10^{-7}}{\meter}$ trên quãng đường hơn \SI{100}{\kilo\meter}, khẳng định độ tin cậy cao của cả hai phương pháp.
+  \item \textbf{Về ý nghĩa kỹ thuật:} Khảo sát độ nhạy tham số chỉ ra rằng tăng tốc độ đốt nhiên liệu $R$ giúp giảm mạnh tổn thất trọng trường $-g\tburn$ nhưng đồng thời đẩy cao gia tốc quá tải cuối kỳ; trong khi đó, nâng cao vận tốc phụt khí $\vrel$ mang lại hiệu quả cải thiện vận tốc và độ cao vượt trội mà không làm giảm thời gian cháy.
+\end{enumerate}
+
+Trong các nghiên cứu mở rộng tiếp theo, mô hình có thể được nâng cấp theo hướng sát thực tế hơn bằng cách bổ sung lực cản khí động học phụ thuộc mật độ khí quyển $\rho(y)$ và số Mach, kể đến sự suy giảm trọng trường theo độ cao $g(y) = g_0\left(\frac{R_E}{R_E+y}\right)^2$, cũng như mô phỏng bài toán quỹ đạo hai chiều (điều khiển góc nghiêng \emph{gravity turn}) bằng các phương pháp giải số.

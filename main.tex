@@ -1,0 +1,51 @@
+\documentclass[12pt, a4paper, oneside]{report}
+
+% Nạp cấu hình gói, định dạng và lệnh tự định nghĩa
+\input{config/packages}
+\input{config/formatting}
+\input{config/commands}
+
+\begin{document}
+
+% Trang bìa (không đánh số trang và tắt pageanchor để tránh trùng anchor với trang 1)
+\hypersetup{pageanchor=false}
+\input{chapters/cover}
+\hypersetup{pageanchor=true}
+
+% Phần đầu: Bảng phân công, Mục lục, Danh mục hình ảnh và bảng biểu (đánh số La Mã)
+\pagenumbering{roman}
+\input{chapters/assignment}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\clearpage
+
+% Nội dung chính (đánh số Ả Rập từ 1)
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{chapters/introduction}
+\include{chapters/theoretical_background}
+\include{chapters/main_analysis}
+\include{chapters/calculations}
+\include{chapters/discussion}
+\include{chapters/conclusion}
+
+% Tài liệu tham khảo (BibTeX - chuẩn IEEE)
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

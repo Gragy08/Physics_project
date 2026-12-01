@@ -1,0 +1,125 @@
+\chapter{Cơ sở lý thuyết}
+
+\section{Hệ vật có khối lượng biến thiên và sai lầm phổ biến}
+Định luật II Newton ở dạng động lượng phát biểu cho một hệ gồm một tập hợp chất điểm xác định, không trao đổi vật chất với môi trường bên ngoài (do đó tổng khối lượng của hệ không đổi) \cite{serway2019, luongduyenbinh}:
+\begin{equation}
+  \vec{F}_{\mathrm{ext}} = \deriv{\vec{P}}{t},
+  \label{eq:newton2_momentum}
+\end{equation}
+trong đó $\vec{F}_{\mathrm{ext}}$ là tổng hợp các ngoại lực tác dụng lên hệ và $\vec{P}$ là tổng động lượng của hệ trong một hệ quy chiếu quán tính. Cần lưu ý rằng hệ này không nhất thiết là hệ kín theo nghĩa không chịu ngoại lực; điều kiện cốt yếu là hệ luôn gồm cùng một tập hợp vật chất.
+
+Khi tiếp cận bài toán tên lửa, một sai lầm hay gặp là áp dụng trực tiếp phương trình \eqref{eq:newton2_momentum} cho riêng thân tên lửa (một hệ hở có khối lượng $m(t)$ giảm dần) rồi khai triển đạo hàm của tích:
+\begin{equation*}
+  \vec{F}_{\mathrm{ext}} \stackrel{\text{sai}}{=} \deriv{(m\vec{v})}{t} = m\deriv{\vec{v}}{t} + \vec{v}\deriv{m}{t}.
+\end{equation*}
+Cách viết này vi phạm nguyên lý bất biến Galileo \cite{kleppner2014}. Nếu chuyển sang một hệ quy chiếu quán tính khác chuyển động với vận tốc không đổi $\vec{V}$ so với hệ ban đầu, vận tốc $\vec{v}$ thay đổi thành $\vec{v} - \vec{V}$, trong khi $\vec{F}_{\mathrm{ext}}$, $m$, $\deriv{\vec{v}}{t}$ và $\deriv{m}{t}$ đều bất biến. Khi đó, số hạng $\vec{v}\deriv{m}{t}$ phụ thuộc vào việc chọn hệ quy chiếu, dẫn đến mâu thuẫn vật lý. Nguyên nhân sâu xa là thân tên lửa trao đổi khối lượng với môi trường: phần khối lượng $-\dd m$ rời khỏi tên lửa vẫn mang theo động lượng. Nếu chỉ xét riêng thân tên lửa thì hệ không còn gồm một tập hợp vật chất xác định, nên không thể áp dụng trực tiếp \eqref{eq:newton2_momentum}. Công thức $\vec{F}_{\mathrm{ext}} = \deriv{(m\vec{v})}{t}$ chỉ đúng trong trường hợp đặc biệt khi phần khối lượng bị thải ra có vận tốc bằng không trong hệ quy chiếu đang xét.
+
+\section{Thiết lập phương trình chuyển động của tên lửa}
+Để áp dụng đúng định lý biến thiên động lượng, ta xét một \textbf{hệ khảo sát có khối lượng xác định}, bao gồm toàn bộ khối lượng của tên lửa (kể cả nhiên liệu) tại thời điểm $t$, và theo dõi cùng tập hợp vật chất đó cho đến thời điểm $t + \dd t$ \cite{halliday2014, young2020, nguyenthibebay}. Chọn trục tọa độ $Oy$ thẳng đứng hướng lên, gắn với hệ quy chiếu mặt đất, được xem gần đúng là quán tính (Hình~\ref{fig:rocket_control_volume}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.0]
+    % Hệ quy chiếu Oy
+    \draw[->, thick, NavyBlue] (-5.2, -1.6) -- (-5.2, 2.4) node[above] {$Oy$};
+    \draw[dashed, SlateGray] (-5.4, -1.2) -- (5.2, -1.2);
+    \node[left, font=\footnotesize, SlateGray] at (-5.2, -1.2) {$y=0$};
+
+    % --- Trạng thái tại thời điểm t ---
+    \begin{scope}[shift={(-2.3, 0)}]
+      \node[above, font=\small\bfseries, color=NavyBlue] at (0, 2.2) {Thời điểm $t$};
+      % Vỏ hệ khảo sát
+      \draw[dashed, rounded corners=8pt, SlateGray, line width=0.8pt] (-1.2, -0.9) rectangle (1.2, 1.9);
+      \node[below, font=\scriptsize, SlateGray] at (0, -0.95) {Hệ khảo sát (khối lượng $m$)};
+
+      % Thân tên lửa
+      \draw[fill=NavyBlue!12, draw=NavyBlue, thick] (-0.35, -0.5) rectangle (0.35, 1.0);
+      \draw[fill=NavyBlue!25, draw=NavyBlue, thick] (-0.35, 1.0) -- (0, 1.65) -- (0.35, 1.0) -- cycle;
+      \draw[fill=NavyBlue!25, draw=NavyBlue, thick] (-0.35, -0.5) -- (-0.6, -0.75) -- (-0.35, -0.1) -- cycle;
+      \draw[fill=NavyBlue!25, draw=NavyBlue, thick] (0.35, -0.5) -- (0.6, -0.75) -- (0.35, -0.1) -- cycle;
+      \node[font=\footnotesize] at (0, 0.25) {$m$};
+
+      % Vector vận tốc và trọng lực
+      \draw[->, thick, red!75!black] (0.85, 0.1) -- (0.85, 1.15) node[right, font=\footnotesize] {$\vec{v}$};
+      \draw[->, thick, black] (-0.85, 0.5) -- (-0.85, -0.35) node[left, font=\footnotesize] {$m\vec{g}$};
+    \end{scope}
+
+    % Mũi tên chuyển trạng thái
+    \draw[->, very thick, NavyBlue] (-0.6, 0.4) -- (0.6, 0.4) node[midway, above, font=\footnotesize] {sau $\dd t$};
+
+    % --- Trạng thái tại thời điểm t + dt ---
+    \begin{scope}[shift={(2.4, 0)}]
+      \node[above, font=\small\bfseries, color=NavyBlue] at (0, 2.2) {Thời điểm $t + \dd t$};
+      % Vỏ hệ khảo sát
+      \draw[dashed, rounded corners=8pt, SlateGray, line width=0.8pt] (-1.35, -1.6) rectangle (1.35, 1.95);
+      \node[below, font=\scriptsize, SlateGray] at (0, -1.65) {Hệ khảo sát (tổng khối lượng $m$)};
+
+      % Thân tên lửa
+      \draw[fill=NavyBlue!12, draw=NavyBlue, thick] (-0.35, -0.15) rectangle (0.35, 1.15);
+      \draw[fill=NavyBlue!25, draw=NavyBlue, thick] (-0.35, 1.15) -- (0, 1.75) -- (0.35, 1.15) -- cycle;
+      \draw[fill=NavyBlue!25, draw=NavyBlue, thick] (-0.35, -0.15) -- (-0.58, -0.38) -- (-0.35, 0.2) -- cycle;
+      \draw[fill=NavyBlue!25, draw=NavyBlue, thick] (0.35, -0.15) -- (0.58, -0.38) -- (0.35, 0.2) -- cycle;
+      \node[font=\scriptsize] at (0, 0.5) {$m + \dd m$};
+
+      % Khối khí phụt ra
+      \draw[fill=orange!25, draw=orange!70!black, thick] (0, -0.95) ellipse (0.42 and 0.25);
+      \node[font=\scriptsize] at (0, -0.95) {$-\dd m$};
+
+      % Vector vận tốc
+      \draw[->, thick, red!75!black] (0.85, 0.2) -- (0.85, 1.35) node[right, font=\scriptsize] {$\vec{v} + \dd\vec{v}$};
+      \draw[->, thick, orange!75!black] (0.85, -0.65) -- (0.85, -1.4) node[right, font=\scriptsize] {$v_{\text{khí}} = v - \vrel$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Mô hình hệ khảo sát gồm tên lửa (kể cả nhiên liệu) và phần tử khí phụt ra tại thời điểm $t$ và $t + \dd t$.}
+  \label{fig:rocket_control_volume}
+\end{figure}
+
+Xét hai thời điểm liên tiếp cách nhau $\dd t$:
+\begin{itemize}
+  \item \textbf{Tại thời điểm $t$:} Tên lửa (gồm vỏ và toàn bộ nhiên liệu còn lại) có khối lượng $m$ và chuyển động theo chiều dương $Oy$ với vận tốc $v$. Thành phần động lượng của hệ khảo sát trên trục $Oy$ là:
+  \begin{equation}
+    P(t) = m v.
+    \label{eq:P_t}
+  \end{equation}
+  \item \textbf{Tại thời điểm $t + \dd t$:} Một lượng khí có khối lượng $\dd m_{\text{khí}} = -\dd m > 0$ (do khối lượng tên lửa giảm nên $\dd m < 0$) bị phụt ra khỏi vòi phun. Khối lượng còn lại của tên lửa là $m + \dd m$, đạt vận tốc $v + \dd v$. Gọi $\vrel > 0$ là độ lớn vận tốc của dòng khí thoát ra \emph{so với thân tên lửa} (hướng xuống dưới, ngược chiều $Oy$). Theo công thức cộng vận tốc Galileo, vận tốc đại số của phần tử khí so với mặt đất là $v_{\text{khí}} = v - \vrel$. Tổng động lượng của hệ khảo sát lúc này là:
+  \begin{equation}
+    P(t + \dd t) = (m + \dd m)(v + \dd v) + (-\dd m)(v - \vrel).
+    \label{eq:P_tdt}
+  \end{equation}
+\end{itemize}
+
+Lấy hiệu $P(t+\dd t) - P(t)$ từ \eqref{eq:P_t} và \eqref{eq:P_tdt}:
+\begin{equation}
+  \dd P = m\dd v + v\dd m + \dd m\,\dd v - v\dd m + \vrel \dd m = m\dd v + \vrel \dd m + \dd m\,\dd v.
+  \label{eq:dP_raw}
+\end{equation}
+Bỏ qua vô cùng bé bậc hai $\dd m\,\dd v$ so với các vô cùng bé bậc nhất, độ biến thiên động lượng của hệ khảo sát trong thời gian $\dd t$ thu gọn thành $\dd P = m\dd v + \vrel \dd m$. Nếu lấy vận tốc khí ngay sau khi phụt là $v + \dd v - \vrel$ thay vì $v - \vrel$, kết quả chỉ khác một số hạng vô cùng bé bậc hai $\dd m\,\dd v$, nên không làm thay đổi phương trình thu được.
+
+Trong trường trọng lực đều (bỏ qua lực cản không khí), ngoại lực duy nhất tác dụng lên hệ khảo sát là trọng lực. Hệ có tổng khối lượng $m$ nên thành phần theo $Oy$ của ngoại lực là $\Fext = -mg$ (hướng ngược chiều dương $Oy$). Áp dụng định lý biến thiên động lượng $\deriv{P}{t} = \Fext$:
+\begin{equation}
+  m\deriv{v}{t} + \vrel \deriv{m}{t} = -mg \iff m\deriv{v}{t} = -\vrel \deriv{m}{t} - mg.
+  \label{eq:rocket_eom}
+\end{equation}
+
+Phương trình \eqref{eq:rocket_eom} chính là phương trình định luật II Newton cho tên lửa được nêu trong đề bài. Trong đó:
+\begin{itemize}
+  \item Số hạng $\Fthrust = -\vrel \deriv{m}{t}$ là \textbf{lực đẩy phản lực} (\emph{thrust}). Vì $\deriv{m}{t} < 0$ và $\vrel > 0$, nên $\Fthrust > 0$, tức hướng lên trên theo chiều dương $Oy$. Thực chất, đây là phản lực mà dòng khí cháy tác dụng lên buồng đốt và vòi phun của tên lửa theo định luật III Newton \cite{young2020}. Về thứ nguyên, $[\vrel\,\deriv{m}{t}] = \si{\meter\per\second}\cdot\si{\kilogram\per\second} = \si{\kilogram\,\meter\per\second\squared} = \si{\newton}$, đúng là thứ nguyên của lực và cùng thứ nguyên với $mg$.
+  \item Số hạng $-mg$ là trọng lực tức thời tác dụng lên tên lửa tại thời điểm $t$, giảm dần theo thời gian khi nhiên liệu tiêu hao.
+\end{itemize}
+
+\section{Điều kiện rời bệ phóng và giới hạn của mô hình}
+Đặt $R = -\deriv{m}{t} > 0$ là tốc độ tiêu thụ (đốt) nhiên liệu tính theo đơn vị \si{\kilogram\per\second}. Khi $R$ và $\vrel$ không đổi, lực đẩy có độ lớn hằng số $\Fthrust = R\vrel$, còn khối lượng tên lửa giảm tuyến tính:
+\begin{equation}
+  m(t) = m_0 - Rt, \qquad 0 \le t \le \tburn = \frac{\mfuel}{R},
+  \label{eq:mass_law}
+\end{equation}
+với $m_0 = \mdry + \mfuel$ là khối lượng toàn phần ban đầu, $\mdry$ là khối lượng vỏ cùng tải trọng (khối lượng khô) và $\mfuel$ là khối lượng nhiên liệu.
+
+Để tên lửa có thể rời khỏi bệ phóng ngay tại thời điểm $t = 0$, gia tốc ban đầu phải dương, nghĩa là lực đẩy phải thắng được trọng lượng ban đầu:
+\begin{equation}
+  a(0) = \frac{R\vrel}{m_0} - g > 0 \iff \frac{\Fthrust}{m_0 g} = \frac{R\vrel}{m_0 g} > 1.
+  \label{eq:liftoff_cond}
+\end{equation}
+Tỷ số $\frac{\Fthrust}{m_0 g}$ được gọi là tỷ số lực đẩy trên trọng lượng ban đầu (\emph{thrust-to-weight ratio}, ký hiệu $T/W_0$). Nếu $T/W_0 < 1$, tên lửa nằm yên trên bệ phóng nhờ phản lực của bệ đỡ (khi đó phương trình \eqref{eq:rocket_eom} chưa áp dụng được vì còn có thêm lực pháp tuyến), cho tới khi khối lượng giảm xuống mức $m^* = \frac{R\vrel}{g}$ thì mới bắt đầu cất cánh. Tên lửa chỉ cất cánh được nếu $m^* > \mdry$; nếu không, lực đẩy không bao giờ thắng được trọng lượng, kể cả khi nhiên liệu đã cạn. Trường hợp $T/W_0 = 1$ là trường hợp biên: $a(0) = 0$ nhưng $a(t) > 0$ với mọi $t > 0$ vì khối lượng giảm dần.
+
+Ngoài điều kiện \eqref{eq:liftoff_cond}, mô hình \eqref{eq:rocket_eom} dựa trên bốn giả thiết lý tưởng hóa cần lưu ý khi đối chiếu với thực tế: (1) gia tốc trọng trường $g$ không đổi theo độ cao; (2) bỏ qua lực cản khí động học của khí quyển; (3) vận tốc phụt khí hiệu dụng $\vrel$ không đổi (không phụ thuộc áp suất khí quyển bên ngoài vòi phun); và (4) quỹ đạo thuần túy thẳng đứng một chiều, bỏ qua chuyển động quay của Trái Đất nên hệ quy chiếu mặt đất được xem là quán tính. Ngoài ra, phương trình \eqref{eq:rocket_eom} chỉ áp dụng trong giai đoạn động cơ còn hoạt động ($0 \le t \le \tburn$) và tên lửa đã rời bệ. Sau khi nhiên liệu cạn, $\deriv{m}{t} = 0$ và phương trình rút gọn thành $\deriv{v}{t} = -g$.

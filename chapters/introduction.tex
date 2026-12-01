@@ -1,0 +1,30 @@
+\chapter{Giới thiệu đề tài}
+
+\section{Đặt vấn đề}
+Chuyển động của tên lửa là bài toán kinh điển đại diện cho lớp hệ cơ học có khối lượng thay đổi theo thời gian. Khác với chuyển động của vật rắn hay chất điểm thông thường vốn có thể áp dụng trực tiếp dạng $\vec{F} = m\vec{a}$ với $m = \mathrm{const}$, động cơ tên lửa tạo ra lực đẩy bằng cách liên tục đốt cháy nhiên liệu mang theo và phụt dòng khí nóng về phía sau với vận tốc lớn \cite{halliday2014, young2020}. Quá trình này làm khối lượng của thân tên lửa giảm liên tục, khiến gia tốc tăng phi tuyến theo thời gian ngay cả khi lực đẩy của động cơ được duy trì không đổi.
+
+Trong chương trình Vật lý đại cương A1, việc nghiên cứu phương trình chuyển động của tên lửa mang hai ý nghĩa song song. Về mặt vật lý, bài toán buộc người học quay lại nguyên lý gốc: áp dụng định lý biến thiên động lượng cho hệ gồm tên lửa và phần khí vừa phụt ra, thay vì áp dụng máy móc công thức $\vec{F} = \deriv{(m\vec{v})}{t}$ cho riêng tên lửa. Công thức này chỉ đúng khi phần khối lượng bị thải ra có vận tốc bằng không trong hệ quy chiếu đang xét, điều không thỏa mãn với dòng khí phụt của tên lửa \cite{kleppner2014}. Về mặt phương pháp tính toán khoa học, việc kết hợp phép giải ký hiệu (\emph{Symbolic}) với trực quan hóa đồ thị trên máy tính giúp kiểm chứng lời giải giải tích và khảo sát trực quan ảnh hưởng của các thông số thiết kế lên quỹ đạo bay \cite{garcia1996, pythonnovice}.
+
+\section{Mục tiêu và phạm vi nghiên cứu}
+Bám sát yêu cầu của Bài tập lớn, nhóm hướng tới 4 mục tiêu cụ thể:
+\begin{enumerate}
+  \item Thiết lập chặt chẽ phương trình vi phân mô tả chuyển động thẳng đứng một chiều của tên lửa trong trường trọng lực đều:
+  \begin{equation}
+    m \deriv{v}{t} = -\vrel \deriv{m}{t} - mg,
+    \label{eq:intro_rocket}
+  \end{equation}
+  trong đó $m$ là khối lượng tức thời của tên lửa, $v$ là vận tốc của tên lửa, $\vrel$ là độ lớn vận tốc dòng khí thoát ra \emph{so với tên lửa}, và trục $y$ hướng thẳng đứng lên trên. Báo cáo làm rõ nguồn gốc vật lý của từng số hạng, quy ước dấu và điều kiện áp dụng.
+  \item Giải phương trình \eqref{eq:intro_rocket} bằng phương pháp giải tích, với giả thiết $\vrel$ không đổi và tốc độ đốt nhiên liệu không đổi $R = -\deriv{m}{t} > 0$, để xác định biểu thức tường minh của gia tốc $a(t)$, vận tốc $v(t)$ và phương trình chuyển động $y(t)$, đồng thời kiểm tra tính nhất quán về thứ nguyên.
+  \item Xây dựng chương trình Python sử dụng thư viện tính toán ký hiệu \texttt{SymPy} kết hợp \texttt{NumPy} và \texttt{Matplotlib} cho phép người dùng nhập các thông số đầu vào (tốc độ đốt nhiên liệu $\deriv{m}{t}$, khối lượng ban đầu $m_0$, vị trí ban đầu $y_0$, vận tốc khí phụt $\vrel$), tự động tìm phương trình chuyển động $y(t)$ và biểu diễn bằng đồ thị.
+  \item Đối chiếu nghiệm ký hiệu với nghiệm số thu được từ thuật toán Runge--Kutta bậc 5(4) của Dormand--Prince (RK45), phân tích độ nhạy của quỹ đạo theo tốc độ đốt nhiên liệu $R$ và vận tốc phụt khí $\vrel$, từ đó đánh giá các giới hạn của mô hình lý tưởng hóa. Mục tiêu này mang tính mở rộng, bổ sung cho các yêu cầu bắt buộc của đề bài.
+\end{enumerate}
+
+Phạm vi khảo sát chính tập trung vào giai đoạn đốt nhiên liệu ($0 \le t \le \tburn$, với $\tburn$ là thời điểm nhiên liệu cháy hết) của tên lửa một tầng phóng thẳng đứng từ vị trí ban đầu $y_0$ gần mặt đất, xuất phát từ trạng thái nghỉ, trong điều kiện bỏ qua lực cản khí động học và xem gia tốc trọng trường $g = \SI{9.81}{\meter\per\second\squared}$ không đổi. Để tên lửa rời bệ phóng, lực đẩy phải lớn hơn trọng lượng ban đầu, tức $R\,\vrel > m_0 g$. Bên cạnh đó, báo cáo mở rộng xét giai đoạn bay tự do sau khi cạn nhiên liệu ($t > \tburn$), khi tên lửa chuyển động như một vật ném thẳng đứng, để xác định độ cao cực đại $\yapogee$, giúp đánh giá đầy đủ hơn ảnh hưởng của trọng lực (thường gọi là tổn thất trọng trường) lên độ cao đạt được.
+
+\section{Phương pháp tiếp cận}
+Báo cáo được thực hiện theo trình tự kết hợp giữa lý thuyết giải tích và mô phỏng số:
+\begin{itemize}
+  \item \textbf{Phân tích lý thuyết:} Chọn hệ gồm tên lửa và phần khí vừa phụt ra trong khoảng thời gian vi phân $\dd t$, chịu tác dụng của ngoại lực là trọng lực, để thiết lập phương trình động lực học từ định lý biến thiên động lượng \cite{halliday2014, kleppner2014, nguyenthibebay}.
+  \item \textbf{Giải tích ký hiệu (Symbolic):} Sử dụng \texttt{SymPy} trong Python để kiểm chứng phép tích phân và tự động hóa quá trình suy ra $a(t)$, $v(t)$, $y(t)$ ứng với bộ thông số bất kỳ do người dùng nhập.
+  \item \textbf{Kiểm chứng số và khảo sát tham số:} Giải phương trình vi phân bằng \texttt{scipy.integrate.solve\_ivp} (phương pháp RK45) để đối chiếu với nghiệm giải tích, đồng thời khảo sát ảnh hưởng định lượng của $R$ và $\vrel$ bằng một bộ thông số tên lửa thăm dò tầng đơn mang tính minh họa.
+\end{itemize}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô Phỏng 3D Chuyển Động Tên Lửa — BTL Vật Lý 1 (HCMUT)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="bk-badge" viewBox="0 0 64 64" aria-label="HCMUT BK">
+        <polygon points="32,3 59,18 59,46 32,61 5,46 5,18" fill="#0a2f64" stroke="#38bdf8" stroke-width="2.5" />
+        <polygon points="32,8 54,20.5 54,43.5 32,56 10,43.5 10,20.5" fill="#0082c8" />
+        <text x="32" y="37" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial" font-weight="800" font-size="20">BK</text>
+        <text x="32" y="49" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, Arial" font-weight="700" font-size="7.5">HCMUT</text>
+      </svg>
+      <div class="brand-title">
+        <h1>MÔ PHỎNG 3D CHUYỂN ĐỘNG TÊN LỬA — BÀI 4</h1>
+        <span>ĐHBK TP.HCM • Vật lý 1 (PH1003) • Logic giải tích Symbolic &amp; kiểm chứng RK45</span>
+      </div>
+    </div>
+
+    <div class="presets">
+      <button class="preset-btn active" data-preset="baseline">Mẫu chuẩn BTL</button>
+      <button class="preset-btn" data-preset="fastBurn">Đốt nhanh (R = 80)</button>
+      <button class="preset-btn" data-preset="highVp">Phụt cao (v' = 3000)</button>
+      <button class="preset-btn" data-preset="noLiftoff">Không đủ lực đẩy</button>
+    </div>
+
+    <div class="top-toggles">
+      <label class="toggle-pill">
+        <input type="checkbox" id="chkVectors" checked />
+        Vector lực 3D
+      </label>
+      <label class="toggle-pill">
+        <input type="checkbox" id="chkCoast" checked />
+        Bay quán tính
+      </label>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Input Parameters -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Thông số đầu vào (SI)</h2>
+      </div>
+      <div class="controls-body">
+        <div class="param-group">
+          <div class="param-label">
+            <span>Khối lượng ban đầu <strong>m₀</strong></span>
+            <span>kg</span>
+          </div>
+          <div class="param-row">
+            <input type="range" id="r_m0" min="1500" max="15000" step="100" value="5000" />
+            <input type="number" id="n_m0" min="500" max="50000" step="100" value="5000" />
+          </div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">
+            <span>Khối lượng nhiên liệu <strong>m<sub>fuel</sub></strong></span>
+            <span>kg</span>
+          </div>
+          <div class="param-row">
+            <input type="range" id="r_mFuel" min="500" max="4900" step="50" value="4000" />
+            <input type="number" id="n_mFuel" min="100" max="49000" step="50" value="4000" />
+          </div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">
+            <span>Tốc độ đốt <strong>dm/dt</strong> (số âm)</span>
+            <span>kg/s</span>
+          </div>
+          <div class="param-row">
+            <input type="range" id="r_dmDt" min="-120" max="-5" step="1" value="-40" />
+            <input type="number" id="n_dmDt" min="-500" max="-1" step="1" value="-40" />
+          </div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">
+            <span>Vận tốc khí phụt <strong>v'</strong></span>
+            <span>m/s</span>
+          </div>
+          <div class="param-row">
+            <input type="range" id="r_vp" min="1000" max="4500" step="50" value="2500" />
+            <input type="number" id="n_vp" min="300" max="8000" step="50" value="2500" />
+          </div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">
+            <span>Vị trí ban đầu <strong>y₀</strong></span>
+            <span>m</span>
+          </div>
+          <div class="param-row">
+            <input type="range" id="r_y0" min="0" max="5000" step="50" value="0" />
+            <input type="number" id="n_y0" min="0" max="50000" step="50" value="0" />
+          </div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">
+            <span>Gia tốc trọng trường <strong>g</strong></span>
+            <span>m/s²</span>
+          </div>
+          <div class="param-row">
+            <input type="range" id="r_g" min="1.62" max="15" step="0.01" value="9.81" />
+            <input type="number" id="n_g" min="0.5" max="30" step="0.01" value="9.81" />
+          </div>
+        </div>
+
+        <div id="liftoffBanner" class="status-banner ok"></div>
+
+        <div class="summary-grid">
+          <div class="kpi-card">
+            <span class="lbl">Thời gian cháy t<sub>burn</sub></span>
+            <span class="val" id="kpi_tburn">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="lbl">Vận tốc tắt máy v<sub>burn</sub></span>
+            <span class="val" id="kpi_vburn">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="lbl">Độ cao tắt máy y<sub>burn</sub></span>
+            <span class="val" id="kpi_yburn">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="lbl">Độ cao cực đại y<sub>apogee</sub></span>
+            <span class="val" id="kpi_yapo">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="lbl">Quá tải (0 → t<sub>burn</sub>)</span>
+            <span class="val" id="kpi_gload">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="lbl">Tổn thất trọng trường</span>
+            <span class="val" id="kpi_glos">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Column: 3D WebGL Interactive Stage -->
+    <section class="panel viewport-panel">
+      <div class="stage-wrap">
+        <canvas id="glCanvas"></canvas>
+        <div id="vecOverlay" class="vec-overlay"></div>
+
+        <div class="hud-top">
+          <div class="hud-telemetry">
+            <div class="hud-box"><div class="k">Độ cao y(t)</div><div class="v" id="hud_y">0.0 m</div></div>
+            <div class="hud-box"><div class="k">Vận tốc v(t)</div><div class="v" id="hud_v">0.0 m/s</div></div>
+            <div class="hud-box"><div class="k">Gia tốc a(t)</div><div class="v" id="hud_a">10.19 m/s²</div></div>
+            <div class="hud-box"><div class="k">Khối lượng m(t)</div><div class="v" id="hud_m">5000 kg</div></div>
+            <div class="hud-box"><div class="k">Hệ số quá tải n</div><div class="v" id="hud_n">2.04 g</div></div>
+            <div class="hud-box"><div class="k">Thời gian t</div><div class="v" id="hud_t">0.0 s</div></div>
+          </div>
+          <div id="phaseBadge" class="phase-badge phase-burn">Đang đốt nhiên liệu</div>
+        </div>
+
+        <div class="orbit-hint">Kéo chuột xoay 3D • Cuộn để thu phóng</div>
+
+        <div class="hud-left-rail">
+          <div class="fuel-widget">
+            <div class="row">
+              <span>Nhiên liệu còn lại</span>
+              <strong id="fuelPctText">100%</strong>
+            </div>
+            <div class="fuel-bar-track">
+              <div id="fuelBarFill" class="fuel-bar-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div id="atmoBadge" class="atmo-badge">Bệ phóng mặt đất (0 km)</div>
+        </div>
+
+        <div class="cam-bar">
+          <button class="cam-btn active" data-cam="follow">Bám tên lửa</button>
+          <button class="cam-btn" data-cam="pad">Bệ phóng</button>
+          <button class="cam-btn" data-cam="orbital">Toàn cảnh</button>
+          <button class="cam-btn" data-cam="nozzle">Động cơ</button>
+        </div>
+      </div>
+
+      <div class="playback-bar">
+        <button id="btnPlay" class="btn-primary">🚀 Phóng tên lửa</button>
+        <button id="btnReset" class="btn-ghost">↺ Đặt lại</button>
+        <div class="timeline-wrap">
+          <div class="timeline-meta">
+            <span id="timeLabel">t = 0.00 s / 410.2 s</span>
+            <span>Kéo thanh trượt để tua thời gian</span>
+          </div>
+          <input type="range" id="timeSlider" min="0" max="410.15" step="0.1" value="0" />
+        </div>
+        <div class="speed-group">
+          <button class="speed-btn" data-speed="1">1×</button>
+          <button class="speed-btn active" data-speed="5">5×</button>
+          <button class="speed-btn" data-speed="15">15×</button>
+          <button class="speed-btn" data-speed="40">40×</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Synchronized Charts & Data -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="kinematics">Động học</button>
+        <button class="tab-btn" data-tab="verify">Sym vs RK45</button>
+        <button class="tab-btn" data-tab="sensitivity">Độ nhạy R, v'</button>
+        <button class="tab-btn" data-tab="data">Công thức &amp; Bảng</button>
+      </div>
+
+      <div class="tab-content">
+        <div id="pane-kinematics" class="tab-pane active">
+          <canvas id="kinematicsCanvas" class="chart-canvas"></canvas>
+        </div>
+
+        <div id="pane-verify" class="tab-pane">
+          <div id="verifySummary" class="verify-summary"></div>
+          <div style="flex:1; min-height:0;">
+            <canvas id="verifyCanvas" class="chart-canvas"></canvas>
+          </div>
+        </div>
+
+        <div id="pane-sensitivity" class="tab-pane">
+          <canvas id="sensitivityCanvas" class="chart-canvas"></canvas>
+        </div>
+
+        <div id="pane-data" class="tab-pane data-pane">
+          <div id="formulaBox" class="formula-box"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#bae6fd; font-size:12px;">Bảng số liệu động học (mỗi 10 s)</strong>
+            <button id="btnExportCsv" class="btn-ghost" style="padding:4px 9px; font-size:11px;">⬇ Xuất CSV</button>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>t (s)</th>
+                  <th>m (kg)</th>
+                  <th>a (m/s²)</th>
+                  <th>v (m/s)</th>
+                  <th>y (m)</th>
+                </tr>
+              </thead>
+              <tbody id="kinTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="physics.js"></script>
+  <script src="engine3d.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

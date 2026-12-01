@@ -1,0 +1,60 @@
+\chapter{Thảo luận kết quả và phân tích mở rộng}
+
+\section{Đặc trưng động học và quá tải gia tốc}
+Từ Bảng~\ref{tab:kinematics_data} và Hình~\ref{fig:kinematics}, gia tốc của tên lửa tăng gần 9 lần trong suốt giai đoạn đốt nhiên liệu: từ $a(0) = \SI{10.19}{\meter\per\second\squared}$ ($\approx 1.04g$) tại thời điểm rời bệ lên đến $a(\tburn) = \SI{90.19}{\meter\per\second\squared}$ ($\approx 9.19g$) ngay trước khi tắt động cơ. Sự gia tăng mạnh mẽ ở nửa sau giai đoạn cháy làm cho vận tốc tăng vọt lên $v(\tburn) = \SI{3042.59}{\meter\per\second}$ và độ cao đạt $y(\tburn) = \SI{100.36}{\kilo\meter}$. Nếu tiếp tục bay theo quán tính trong chân không lý tưởng theo \eqref{eq:apogee}, tên lửa sẽ bay thêm $\tcoast = \SI{310.15}{\second}$ để đạt độ cao cực đại $\yapogee = \SI{572.19}{\kilo\meter}$ tại $\tapogee = \SI{410.15}{\second}$.
+
+Cần phân biệt gia tốc $a$ của tên lửa với mức quá tải mà vật thể bên trong cảm nhận. Mức quá tải được đặc trưng bởi hệ số $n = \frac{\Fthrust}{mg} = \frac{a + g}{g}$, tức tỷ số giữa lực đẩy và trọng lượng tức thời, vì trọng lực tác dụng đồng thời lên tên lửa và vật thể bên trong. Tại thời điểm rời bệ, $n = T/W_0 \approx 2.04$; ngay trước khi tắt động cơ, $n = \frac{R\vrel}{\mdry\, g} \approx 10.19$. Với tên lửa có người lái hoặc mang thiết bị khoa học nhạy cảm, hệ số quá tải vượt $10$ khi giữ tốc độ đốt $R$ cố định cho đến lúc cạn nhiên liệu là một hạn chế kỹ thuật quan trọng. Vì vậy, động cơ tên lửa thường được thiết kế để giảm lực đẩy (\emph{throttle down}) ở cuối giai đoạn đốt nhằm hạn chế hệ số quá tải ở mức vài $g$; giá trị cụ thể phụ thuộc vào loại tên lửa và tải trọng, và nằm ngoài phạm vi mô hình của báo cáo này.
+
+\section{Phân tích độ nhạy tham số và tổn thất trọng trường}
+Để hiểu rõ vai trò của từng thông số thiết kế, ta thực hiện hai chuỗi khảo sát số giữ nguyên khối lượng $m_0 = \SI{5000}{\kilogram}$ và $\mfuel = \SI{4000}{\kilogram}$: (i) thay đổi tốc độ đốt $R \in \{25, 40, 60, 80\}\,\si{\kilogram\per\second}$ khi giữ $\vrel = \SI{2500}{\meter\per\second}$; và (ii) thay đổi vận tốc phụt khí $\vrel \in \{2000, 2500, 3000\}\,\si{\meter\per\second}$ khi giữ $R = \SI{40}{\kilogram\per\second}$. Các khảo sát này đều dùng mô hình lý tưởng hóa (không có lực cản, $g$ không đổi). Kết quả định lượng được tổng hợp ở Bảng~\ref{tab:sensitivity} và Hình~\ref{fig:sensitivity}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \caption{Kết quả khảo sát độ nhạy của các đặc trưng quỹ đạo theo tốc độ đốt $R$ và vận tốc phụt khí $\vrel$ ($m_0 = \SI{5000}{\kilogram}$, $\mfuel = \SI{4000}{\kilogram}$).}
+  \label{tab:sensitivity}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Trường hợp khảo sát &
+    \begin{tabular}[c]{@{}r@{}}$\tburn$\\(\si{\second})\end{tabular} &
+    \begin{tabular}[c]{@{}r@{}}$a(0)$\\(\si{\meter\per\second\squared})\end{tabular} &
+    \begin{tabular}[c]{@{}r@{}}$v_{\mathrm{burn}}$\\(\si{\meter\per\second})\end{tabular} &
+    \begin{tabular}[c]{@{}r@{}}$y_{\mathrm{burn}}$\\(\si{\kilo\meter})\end{tabular} &
+    \begin{tabular}[c]{@{}r@{}}$\yapogee$\\(\si{\kilo\meter})\end{tabular} \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Nhóm 1: Thay đổi tốc độ đốt $R$ ($\vrel = \SI{2500}{\meter\per\second}$)}} \\
+    $R = \SI{25}{\kilogram\per\second}$ & 160.00 &  2.69 & 2453.99 & 113.49 & 420.42 \\
+    $R = \SI{40}{\kilogram\per\second}$ & 100.00 & 10.19 & 3042.59 & 100.36 & 572.19 \\
+    $R = \SI{60}{\kilogram\per\second}$ &  66.67 & 20.19 & 3369.59 &  77.81 & 656.51 \\
+    $R = \SI{80}{\kilogram\per\second}$ &  50.00 & 30.19 & 3533.09 &  62.44 & 698.67 \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Nhóm 2: Thay đổi vận tốc phụt khí $\vrel$ ($R = \SI{40}{\kilogram\per\second}$)}} \\
+    $\vrel = \SI{2000}{\meter\per\second}$ & 100.00 &  6.19 & 2237.88 &  70.48 & 325.73 \\
+    $\vrel = \SI{2500}{\meter\per\second}$ & 100.00 & 10.19 & 3042.59 & 100.36 & 572.19 \\
+    $\vrel = \SI{3000}{\meter\per\second}$ & 100.00 & 14.19 & 3847.31 & 130.24 & 884.67 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_sensitivity.png}
+  \caption{Ảnh hưởng của tốc độ đốt nhiên liệu $R$ (a) và vận tốc phụt khí $\vrel$ (b) đến quỹ đạo độ cao $y(t)$ của tên lửa.}
+  \label{fig:sensitivity}
+\end{figure}
+
+Hai quy luật vật lý nổi bật được rút ra từ bảng số liệu và đồ thị:
+\begin{enumerate}
+  \item \textbf{Hiệu ứng tổn thất trọng trường khi thay đổi $R$:} Với $\mfuel$, $\mdry$ và $\vrel$ không đổi, độ tăng vận tốc lý tưởng $\vrel \ln\frac{m_0}{\mdry} \approx \SI{4023.6}{\meter\per\second}$ không phụ thuộc $R$. Điều thay đổi chỉ là tổn thất do trọng lực $g\tburn$ trong \eqref{eq:vel_t}: khi tăng $R$ từ \SI{25}{\kilogram\per\second} lên \SI{80}{\kilogram\per\second}, thời gian cháy $\tburn$ rút ngắn từ \SI{160}{\second} xuống \SI{50}{\second}, nên tổn thất giảm từ \SI{1569.6}{\meter\per\second} xuống \SI{490.5}{\meter\per\second}. Vì vậy vận tốc $v_{\mathrm{burn}}$ tăng mạnh từ \SI{2453.99}{\meter\per\second} lên \SI{3533.09}{\meter\per\second}, kéo theo độ cao cực đại $\yapogee$ tăng hơn $66\%$ (từ \SI{420.42}{\kilo\meter} lên \SI{698.67}{\kilo\meter}), mặc dù độ cao tại thời điểm tắt động cơ $y_{\mathrm{burn}}$ giảm do thời gian đốt ngắn hơn. Cái giá phải trả là gia tốc và hệ số quá tải cuối giai đoạn đốt tăng: $a(\tburn)$ tăng từ \SI{52.69}{\meter\per\second\squared} lên \SI{190.19}{\meter\per\second\squared}, tương ứng $n \approx 6.4$ và $n \approx 20.4$.
+  \item \textbf{Hiệu quả vượt trội của vận tốc phụt khí $\vrel$:} Khi tăng $\vrel$ thêm $20\%$ (từ \SI{2500}{\meter\per\second} lên \SI{3000}{\meter\per\second}), vận tốc cuối kỳ tăng từ \SI{3042.59}{\meter\per\second} lên \SI{3847.31}{\meter\per\second} ($+26.4\%$) và độ cao cực đại $\yapogee$ tăng hơn $54\%$ (từ \SI{572.19}{\kilo\meter} lên \SI{884.67}{\kilo\meter}). Nguyên nhân là $\vrel$ nhân trực tiếp với $\ln\frac{m_0}{\mdry}$ trong \eqref{eq:vel_t}, còn tổn thất trọng lực $g\tburn$ không đổi vì $\tburn$ giữ nguyên. Điều này lý giải vì sao tối ưu hóa xung riêng ($I_{\mathrm{sp}} = \vrel / g$) của nhiên liệu luôn là mục tiêu hàng đầu trong kỹ thuật động cơ phản lực.
+\end{enumerate}
+Các kết luận trên chỉ đúng trong mô hình lý tưởng hóa. Khi có lực cản khí động học (xem Mục~5.3), lợi ích của việc tăng $R$ sẽ bị giảm bớt.
+
+\section{Đánh giá giới hạn của mô hình lý tưởng}
+Kết quả tính toán trên bộ thông số mẫu cũng tự bộc lộ giới hạn của các giả thiết đơn giản hóa trong \eqref{eq:rocket_eom}:
+\begin{itemize}
+  \item \textbf{Biến thiên của gia tốc trọng trường:} Ở độ cao $y_{\mathrm{burn}} \approx \SI{100}{\kilo\meter}$ và $\yapogee \approx \SI{572}{\kilo\meter}$, gia tốc trọng trường thực tế tuân theo định luật vạn vật hấp dẫn $g(y) = g_0\left(\frac{R_E}{R_E + y}\right)^2$ (với $R_E \approx \SI{6371}{\kilo\meter}$) sẽ giảm khoảng $3\%$ tại $y_{\mathrm{burn}}$ và gần $16\%$ tại $\yapogee$. Do đó, giả thiết $g = \mathrm{const}$ làm đánh giá thấp độ cao cực đại thực tế trong chân không; mức chênh lệch có thể đáng kể ở giai đoạn bay quán tính.
+  \item \textbf{Lực cản khí động học:} Ở tầng khí quyển thấp, khi vận tốc tên lửa lớn, lực cản khí động $F_d = \frac{1}{2}\rho(y) C_d A v^2$ trở nên đáng kể, làm giảm vận tốc và độ cao đạt được so với mô hình lý tưởng. Trong thực tế, việc tăng quá cao tốc độ đốt $R$ sẽ đẩy tên lửa đạt vận tốc lớn ngay ở lớp không khí đặc, khiến tổn thất khí động tăng mạnh và triệt tiêu một phần lợi ích giảm tổn thất trọng trường. Báo cáo này không mô hình hóa lực cản nên không đánh giá được mức độ định lượng của hiệu ứng.
+  \item \textbf{Giới hạn của tên lửa một tầng:} Phương trình \eqref{eq:vel_t} cho thấy vận tốc tăng chỉ theo hàm logarit của tỷ số khối lượng $m_0/\mdry$. Chẳng hạn, với $\vrel = \SI{2500}{\meter\per\second}$, ngay cả khi bỏ qua trọng lực và lực cản, để đạt vận tốc vũ trụ cấp I ($\approx \SI{7.9}{\kilo\meter\per\second}$) cần $\frac{m_0}{\mdry} = e^{7900/2500} \approx 23.6$, so với $5$ của bộ thông số mẫu. Tỷ số khối lượng lớn như vậy rất khó đạt với kết cấu thực tế, nên kỹ thuật hiện đại thường dùng tên lửa nhiều tầng để loại bỏ dần phần vỏ thùng chứa đã rỗng \cite{halliday2014}. Con số này phụ thuộc vào $\vrel$: động cơ có vận tốc phụt khí lớn hơn cần tỷ số khối lượng thấp hơn.
+\end{itemize}

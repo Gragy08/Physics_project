@@ -1,0 +1,57 @@
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=2.0pt, color=NavyBlue]
+      ($(current page.north west) + (2.2cm,-1.8cm)$)
+      rectangle
+      ($(current page.south east) + (-1.8cm,1.8cm)$);
+    \draw[line width=0.7pt, color=HCMUTBlue]
+      ($(current page.north west) + (2.38cm,-1.98cm)$)
+      rectangle
+      ($(current page.south east) + (-1.98cm,1.98cm)$);
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{0.4cm}
+  {\fontsize{12}{14}\selectfont\bfseries ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
+  {\fontsize{13}{16}\selectfont\bfseries\color{NavyBlue} TRƯỜNG ĐẠI HỌC BÁCH KHOA\par}
+  {\fontsize{11.5}{14}\selectfont KHOA KHOA HỌC ỨNG DỤNG -- BỘ MÔN VẬT LÝ ỨNG DỤNG\par}
+
+  \vspace{0.8cm}
+  % Huy hiệu vector BK chuẩn sắc xanh HCMUT (có thể thay bằng \includegraphics[width=2.6cm]{figures/hcmut_logo.png} nếu có file ảnh logo)
+  \begin{tikzpicture}[scale=0.85]
+    \fill[NavyBlue] (0, 1.35) -- (1.17, 0.68) -- (1.17, -0.68) -- (0, -1.35) -- (-1.17, -0.68) -- (-1.17, 0.68) -- cycle;
+    \fill[HCMUTBlue] (0, 1.15) -- (0.99, 0.58) -- (0.99, -0.58) -- (0, -1.15) -- (-0.99, -0.58) -- (-0.99, 0.58) -- cycle;
+    \draw[white, line width=1.4pt] (0, 0.96) -- (0.83, 0.48) -- (0.83, -0.48) -- (0, -0.96) -- (-0.83, -0.48) -- (-0.83, 0.48) -- cycle;
+    \node[white, font=\bfseries\LARGE] at (0, 0.08) {BK};
+    \node[white, font=\bfseries\tiny] at (0, -0.55) {TP.HCM};
+  \end{tikzpicture}
+
+  \vspace{0.9cm}
+  {\fontsize{14}{18}\selectfont\bfseries BÁO CÁO BÀI TẬP LỚN MÔN VẬT LÝ 1 (PH1003)\par}
+
+  \vspace{0.8cm}
+  {\fontsize{17.5}{23}\selectfont\bfseries\color{NavyBlue}
+    BÀI 4: XÁC ĐỊNH PHƯƠNG TRÌNH CHUYỂN ĐỘNG CỦA TÊN LỬA\par}
+
+  \vspace{0.7cm}
+  {\fontsize{12}{15}\selectfont\itshape\color{SlateGray}
+    Phân tích động lực học hệ khối lượng biến thiên, xây dựng nghiệm giải tích bằng công cụ Symbolic trong Python và khảo sát số\par}
+
+  \vspace{1.8cm}
+  \begin{flushleft}
+    \hspace{1.4cm}
+    \begin{tabular}{@{}p{5.2cm}p{8.0cm}@{}}
+      \textbf{Giảng viên hướng dẫn:} & [Họ và tên Giảng viên] \\[0.3cm]
+      \textbf{Lớp / Nhóm thực hiện:} & [PH1003\_Lxx -- Nhóm xx] \\[0.3cm]
+      \textbf{Sinh viên thực hiện:}  & [Nguyễn Văn A -- MSSV (Nhóm trưởng)] \\
+                                     & [Trần Thị B -- MSSV] \\
+                                     & [Lê Văn C -- MSSV] \\
+                                     & [Phạm Minh D -- MSSV] \\[0.3cm]
+      \textbf{Học kỳ -- Năm học:}    & Học kỳ 261 -- Năm học 2026--2027
+    \end{tabular}
+  \end{flushleft}
+
+  \vfill
+  {\fontsize{12}{14}\selectfont\bfseries THÀNH PHỐ HỒ CHÍ MINH, NĂM 2026\par}
+  \vspace*{0.5cm}
+\end{titlepage}
